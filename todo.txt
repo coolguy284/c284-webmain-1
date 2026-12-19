@@ -20,6 +20,8 @@ low prio:
     swap LHS & RHS units and values button
     option at bottom to choose between double (~<replace this with the correct number> digits of precision) and Math.JS (which adds box for configurable precision)
   
+  https://codeberg.org/robida/human.json
+  
   current:
   create data collection explanation page
   fix graceful shutdown behavior
