@@ -3,19 +3,19 @@
   <head>
     <meta charset = 'utf-8'>
     
-    <title>coolguy284.com: Localstorage Editor</title>
+    <title>coolguy284.com: Note Taker</title>
     
     <meta name = 'viewport' content = 'width=device-width, initial-scale=1.0'>
-    <meta name = 'description' content = 'Use this website to edit various forms of localstorage for this domain.'>
+    <meta name = 'description' content = 'This is a client-side only note taking app.'>
     <meta name = 'keywords' content = 'cookies, localstorage, sessionstorage'>
     <meta name = 'author' content = 'coolguy284'>
     
-    <link rel = 'canonical' href = 'https://coolguy284.com/debug/localstorage_editor.html'>
+    <link rel = 'canonical' href = 'https://coolguy284.com/tools/note_taker.html'>
     
-    <meta name = 'og:title' content = 'coolguy284.com: Localstorage Editor'>
-    <meta name = 'og:description' content = 'Use this website to edit various forms of localstorage for this domain.'>
+    <meta name = 'og:title' content = 'coolguy284.com: Note Taker'>
+    <meta name = 'og:description' content = 'This is a client-side only note taking app.'>
     <meta name = 'og:type' content = 'website'>
-    <meta name = 'og:url' content = 'https://coolguy284.com/debug/localstorage_editor.html'>
+    <meta name = 'og:url' content = 'https://coolguy284.com/tools/note_taker.html'>
     
     <link rel = 'stylesheet' href = '/libs/extern/bootstrap_5.0.0.min.css'>
     <style>
@@ -35,23 +35,8 @@
       </noscript>
       
       <div class = 'row mt-3'>
-        <div class = 'btn-group' role = 'group' id = 'storagetypebuttons'>
-          <input type = 'radio' class = 'btn-check' name = 'storagetype' id = 'storagetype1' value = 'cookies' onchange = 'TypeUpdate();' autocomplete = 'off' checked>
-          <label class = 'col-3 btn btn-outline-primary' for = 'storagetype1'>Cookies</label>
-          
-          <input type = 'radio' class = 'btn-check' name = 'storagetype' id = 'storagetype2' value = 'localstorage' onchange = 'TypeUpdate();' autocomplete = 'off'>
-          <label class = 'col-3 btn btn-outline-primary' for = 'storagetype2'>Local Storage</label>
-          
-          <input type = 'radio' class = 'btn-check' name = 'storagetype' id = 'storagetype3' value = 'sessionstorage' onchange = 'TypeUpdate();' autocomplete = 'off'>
-          <label class = 'col-3 btn btn-outline-primary' for = 'storagetype3'>Session Storage</label>
-        </div>
-      </div>
-      
-      <hr>
-      
-      <div class = 'row'>
         <div class = 'col-auto mb-2'>
-          <button type = 'button' class = 'btn btn-outline-primary' onclick = 'TypeUpdate();'>Refresh Field Names</button>
+          <button type = 'button' class = 'btn btn-outline-primary' onclick = 'TypeUpdate();'>Refresh Notes List</button>
         </div>
         
         <div class = 'col-auto mb-2'>
@@ -66,7 +51,7 @@
       </div>
       
       <div class = 'col-auto mb-2'>
-        <label class = 'col-form-label' for = 'name_select'>Field Name:</label>
+        <label class = 'col-form-label' for = 'name_select'>Note Name:</label>
         
         <select class = 'form-select' id = 'name_select' onchange = 'Get();'></select>
         
@@ -84,16 +69,36 @@
     
     <script>
       function EscapeHTML(str) {
-        return str.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;').replace(/'/g, '&#39;').replace(/\r/g,'&#13;');
+        return (
+          str
+            .replace(/&/g, '&amp;')
+            .replace(/</g, '&lt;')
+            .replace(/>/g, '&gt;')
+            .replace(/"/g, '&quot;')
+            .replace(/'/g, '&#39;')
+            .replace(/\r/g,'&#13;')
+        );
       }
       
       function UnescapeHTML(str) {
-        return str.replace(/&#13;/g, '\r').replace(/&#39;/g, '\'').replace(/&quot;/g, '"').replace(/&gt;/g, '>').replace(/&lt;/g, '<').replace(/&amp;/g, '&');
+        return (
+          str
+            .replace(/&#13;/g, '\r')
+            .replace(/&#39;/g, '\'')
+            .replace(/&quot;/g, '"')
+            .replace(/&gt;/g, '>')
+            .replace(/&lt;/g, '<')
+            .replace(/&amp;/g, '&')
+        );
       }
       
       // html and textarea don't support carriage returns in textareas, they get auto converted to newlines 🙃, so null byte followed by a newline will be counted as a carriage return instead (two null bytes in a row for an actual null byte)
       function TextToTextArea(str) {
-        return str.replace(/\x00/g, '\x00\x00').replace(/\r/g, '\x00\n');
+        return (
+          str
+            .replace(/\x00/g, '\x00\x00')
+            .replace(/\r/g, '\x00\n')
+        );
       }
       
       // probably some advanced grammar reason why simple replace statements won't cut it here
@@ -109,14 +114,6 @@
         }
         return result + (i < str.length ? str[str.length - 1] : '');
         //return str.replace(/\x00\n/g, '\r').replace(/\x00\x00/g, '\x00');
-      }
-      
-      function GetStorageType() {
-        return Array.prototype.filter.call(document.getElementsByName('storagetype'), x => x.checked)[0].value;
-      }
-      
-      function SetStorageType(encoding) {
-        Array.prototype.forEach.call(document.getElementsByName('storagetype'), x => x.value == encoding ? x.checked = true : null);
       }
       
       function TypeUpdate() {
