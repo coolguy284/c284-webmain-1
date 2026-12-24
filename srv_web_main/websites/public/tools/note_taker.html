@@ -140,10 +140,10 @@
         if (!auto_get_set.checked && !mode) return;
         
         const fieldName = GetNoteName();
-        const allNotes = JSON.parse(localStorage.getItem(LOCALSTORAGE_KEY) ?? '{}');
-        const value = fieldName in allNotes ? allNotes[fieldName] : null;
+        const allNotes = new Map(localStorage.getItem(LOCALSTORAGE_KEY) ?? '[]');
         
-        if (value != null) {
+        if (allNotes.has(fieldName)) {
+          const value = allNotes.get(fieldName);
           field_value.value = TextToTextArea(value);
         } else {
           if (!field_value.classList.contains('is-invalid')) field_value.classList.add('is-invalid');
@@ -162,35 +162,30 @@
         if (!auto_get_set.checked && !mode) return;
         
         const fieldName = GetNoteName();
-        const allNotes = JSON.parse(localStorage.getItem(LOCALSTORAGE_KEY) ?? '{}');
-        allNotes
+        const allNotes = new Map(localStorage.getItem(LOCALSTORAGE_KEY) ?? '[]');
         
-        (storageType == 'localstorage' ? localStorage : sessionStorage).setItem(fieldName, TextAreaToText(field_value.value));
+        allNotes.set(fieldName, TextAreaToText(field_value.value));
         
-        TypeUpdate();
+        localStorage.setItem(LOCALSTORAGE_KEY, JSON.stringify(Array.from(allNotes)));
+        
         name_select.value = 'k:' + encodeURIComponent(fieldName);
         Get(2);
       }
       
       function Delete() {
-        let storageType = GetStorageType();
-        switch (storageType) {
-          case 'cookies':
-            document.cookie = GetNoteName() + '; max-age=0';
-            break;
-          
-          case 'localstorage':
-          case 'sessionstorage':
-            (storageType == 'localstorage' ? localStorage : sessionStorage).removeItem(GetNoteName());
-            break;
-        }
-        TypeUpdate();
+        const fieldName = GetNoteName();
+        const allNotes = new Map(localStorage.getItem(LOCALSTORAGE_KEY) ?? '[]');
+        
+        allNotes.delete(fieldName);
+        
+        localStorage.setItem(LOCALSTORAGE_KEY, JSON.stringify(Array.from(allNotes)));
       }
       
-      onload = () => {
-        TypeUpdate();
-        Get();
-      };
+      function init() {
+        addEventListener('load', () => { Get(); });
+      }
+      
+      init();
     </script>
   </body>
 </html>
