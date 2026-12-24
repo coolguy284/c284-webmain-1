@@ -122,6 +122,14 @@
         return name_select.value == 's:custom' ? field_name.value : decodeURIComponent(name_select.value.slice(2));
       }
       
+      function getAllNotes() {
+        return new Map(JSON.parse(localStorage.getItem('note_taker_notes') ?? '[]'));
+      }
+      
+      function setAllNotes(allNotes) {
+        localStorage.setItem(LOCALSTORAGE_KEY, JSON.stringify(Array.from(allNotes)));
+      }
+      
       function Get(mode) {
         if (field_value.classList.contains('is-invalid')) {
           field_value.classList.remove('is-invalid');
@@ -140,7 +148,7 @@
         if (!auto_get_set.checked && !mode) return;
         
         const fieldName = GetNoteName();
-        const allNotes = new Map(JSON.parse(localStorage.getItem('note_taker_notes') ?? '[]'));
+        const allNotes = getAllNotes();
         
         if (allNotes.has(fieldName)) {
           const value = allNotes.get(fieldName);
@@ -162,11 +170,11 @@
         if (!auto_get_set.checked && !mode) return;
         
         const fieldName = GetNoteName();
-        const allNotes = new Map(JSON.parse(localStorage.getItem('note_taker_notes') ?? '[]'));
+        const allNotes = getAllNotes();
         
         allNotes.set(fieldName, TextAreaToText(field_value.value));
         
-        localStorage.setItem(LOCALSTORAGE_KEY, JSON.stringify(Array.from(allNotes)));
+        setAllNotes(allNotes);
         
         name_select.value = 'k:' + encodeURIComponent(fieldName);
         Get(2);
@@ -174,11 +182,11 @@
       
       function Delete() {
         const fieldName = GetNoteName();
-        const allNotes = new Map(JSON.parse(localStorage.getItem('note_taker_notes') ?? '[]'));
+        const allNotes = getAllNotes();
         
         allNotes.delete(fieldName);
         
-        localStorage.setItem(LOCALSTORAGE_KEY, JSON.stringify(Array.from(allNotes)));
+        setAllNotes(allNotes);
       }
       
       function init() {
