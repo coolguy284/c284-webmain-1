@@ -99,6 +99,7 @@
       // probably some advanced grammar reason why simple replace statements won't cut it here
       function TextAreaToText(str) {
         let result = '', i = 0;
+        
         for (; i < str.length - 1; i++) {
           if (str.charCodeAt(i) == 0) {
             if (str[i + 1] == '\x00') result += '\x00';
@@ -107,6 +108,7 @@
             i++;
           } else result += str[i];
         }
+        
         return result + (i < str.length ? str[str.length - 1] : '');
         //return str.replace(/\x00\n/g, '\r').replace(/\x00\x00/g, '\x00');
       }
@@ -120,13 +122,13 @@
       }
       
       function TypeUpdate() {
-        let storageType = GetStorageType();
+        const storageType = GetStorageType();
+        
         switch (storageType) {
           case 'cookies': {
             let cookie = document.cookie ? document.cookie.split('; ') : [];
             name_select.innerHTML = '<option value = \'s:custom\'>Custom</option><option disabled>───────────────</option>' + cookie.map(x => `<option value = 'k:${encodeURIComponent(x)}'>${EscapeHTML(x)}</option>`);
             name_select.value = 's:custom';
-            Get();
             break;
           }
           
@@ -134,9 +136,10 @@
           case 'sessionstorage':
             name_select.innerHTML = '<option value = \'s:custom\'>Custom</option><option disabled>───────────────</option>' + Object.keys(storageType == 'localstorage' ? localStorage : sessionStorage).map(x => `<option value = 'k:${encodeURIComponent(x)}'>${EscapeHTML(x)}</option>`);
             name_select.value = 's:custom';
-            Get();
             break;
         }
+        
+        Get();
       }
       
       function GetFieldName() {
@@ -150,7 +153,7 @@
           field_value_warning.innerText = '';
         }
         
-        let storageType = GetStorageType();
+        const storageType = GetStorageType();
         
         if (name_select.value == 's:custom' && storageType != 'cookies') {
           field_name.style.display = '';
@@ -162,10 +165,12 @@
         
         if (!auto_get_set.checked && !mode) return;
         
-        let fieldName = GetFieldName();
+        const fieldName = GetFieldName();
+        
         switch (storageType) {
           case 'cookies': {
-            let cookie = document.cookie.split('; ');
+            const cookie = document.cookie.split('; ');
+            
             if (cookie.includes(fieldName)) {
               field_value.value = TextToTextArea(fieldName);
             } else {
@@ -178,7 +183,8 @@
           
           case 'localstorage':
           case 'sessionstorage': {
-            let value = (storageType == 'localstorage' ? localStorage : sessionStorage).getItem(fieldName);
+            const value = (storageType == 'localstorage' ? localStorage : sessionStorage).getItem(fieldName);
+            
             if (value != null) {
               field_value.value = TextToTextArea(value);
             } else {
@@ -200,7 +206,9 @@
         
         if (!auto_get_set.checked && !mode) return;
         
-        let storageType = GetStorageType(), fieldName = storageType == 'cookies' ? field_value.value.split(';')[0] : GetFieldName();
+        const storageType = GetStorageType();
+        const fieldName = storageType == 'cookies' ? field_value.value.split(';')[0] : GetFieldName();
+        
         switch (storageType) {
           case 'cookies':
             document.cookie = TextAreaToText(field_value.value);
@@ -218,7 +226,8 @@
       }
       
       function Delete() {
-        let storageType = GetStorageType();
+        const storageType = GetStorageType();
+        
         switch (storageType) {
           case 'cookies':
             document.cookie = GetFieldName() + '; max-age=0';
@@ -229,12 +238,12 @@
             (storageType == 'localstorage' ? localStorage : sessionStorage).removeItem(GetFieldName());
             break;
         }
+        
         TypeUpdate();
       }
       
       onload = () => {
         TypeUpdate();
-        Get();
       };
     </script>
   </body>

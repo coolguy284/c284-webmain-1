@@ -106,6 +106,7 @@
       // probably some advanced grammar reason why simple replace statements won't cut it here
       function TextAreaToText(str) {
         let result = '', i = 0;
+        
         for (; i < str.length - 1; i++) {
           if (str.charCodeAt(i) == 0) {
             if (str[i + 1] == '\x00') result += '\x00';
@@ -114,8 +115,24 @@
             i++;
           } else result += str[i];
         }
+        
         return result + (i < str.length ? str[str.length - 1] : '');
         //return str.replace(/\x00\n/g, '\r').replace(/\x00\x00/g, '\x00');
+      }
+      
+      function TypeUpdate() {
+        const allNotes = getAllNotes();
+        
+        name_select.innerHTML =
+          '<option value = \'s:custom\'>Custom</option>' +
+          '<option disabled>───────────────</option>' +
+          allNotes
+            .keys()
+            .map(x => `<option value = 'k:${encodeURIComponent(x)}'>${EscapeHTML(x)}</option>`);
+        
+        name_select.value = 's:custom';
+        
+        Get();
       }
       
       function GetNoteName() {
@@ -176,6 +193,7 @@
         
         setAllNotes(allNotes);
         
+        TypeUpdate();
         name_select.value = 'k:' + encodeURIComponent(fieldName);
         Get(2);
       }
@@ -187,10 +205,12 @@
         allNotes.delete(fieldName);
         
         setAllNotes(allNotes);
+        
+        TypeUpdate();
       }
       
       function init() {
-        addEventListener('load', () => { Get(); });
+        addEventListener('load', () => { TypeUpdate(); });
       }
       
       init();
