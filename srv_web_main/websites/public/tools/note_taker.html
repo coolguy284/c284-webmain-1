@@ -140,7 +140,7 @@
         if (!auto_get_set.checked && !mode) return;
         
         const fieldName = GetNoteName();
-        const allNotes = new Map(localStorage.getItem(LOCALSTORAGE_KEY) ?? '[]');
+        const allNotes = new Map(JSON.parse(localStorage.getItem('note_taker_notes') ?? '[]'));
         
         if (allNotes.has(fieldName)) {
           const value = allNotes.get(fieldName);
@@ -162,7 +162,7 @@
         if (!auto_get_set.checked && !mode) return;
         
         const fieldName = GetNoteName();
-        const allNotes = new Map(localStorage.getItem(LOCALSTORAGE_KEY) ?? '[]');
+        const allNotes = new Map(JSON.parse(localStorage.getItem('note_taker_notes') ?? '[]'));
         
         allNotes.set(fieldName, TextAreaToText(field_value.value));
         
@@ -174,7 +174,7 @@
       
       function Delete() {
         const fieldName = GetNoteName();
-        const allNotes = new Map(localStorage.getItem(LOCALSTORAGE_KEY) ?? '[]');
+        const allNotes = new Map(JSON.parse(localStorage.getItem('note_taker_notes') ?? '[]'));
         
         allNotes.delete(fieldName);
         
