@@ -25,6 +25,12 @@ low prio:
   
   https://codeberg.org/robida/human.json
   
+  rework timing to use performance.now() (particularly in time syncer) and apply the 2 cross site isolation headers
+    cross-origin-opener-policy: same-origin
+    cross-origin-embedder-policy: credentialless
+  
+  make serviceworker actually work?
+  
   current:
   create data collection explanation page
   fix graceful shutdown behavior
