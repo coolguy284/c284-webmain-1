@@ -1,14 +1,14 @@
 {
   "dependencies": {
-    "bson": "^8.0.0",
-    "bufferutil": "^4.3.0",
+    "bson": "^7.4.0",
+    "bufferutil": "^4.2.0",
     "canvas": "^3.2.5",
     "mathjs": "^15.3.0",
     "mime": "^4.1.2",
-    "mongodb": "^8.0.0",
-    "utf-8-validate": "^6.2.0",
+    "mongodb": "^7.10.1",
+    "utf-8-validate": "^6.1.0",
     "winston": "^3.19.0",
-    "ws": "^8.23.4"
+    "ws": "^8.23.3"
   },
   "allowScripts": {
     "bufferutil@4.1.0": true,

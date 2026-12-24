@@ -2,6 +2,6 @@
   "devDependencies": {
     "eslint": "^10.17.0",
     "eslint-plugin-html": "^8.2.1",
-    "eslint-plugin-vue": "^10.14.0"
+    "eslint-plugin-vue": "^10.13.0"
   }
 }
