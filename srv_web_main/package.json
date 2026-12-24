@@ -1,6 +1,6 @@
 {
   "name": "c284-webmain-1-srv_web_main",
-  "version": "1.6.223.1",
+  "version": "1.6.224",
   "description": "Main node.js server for c284-webmain-1.",
   "main": "index.js",
   "scripts": {
@@ -38,8 +38,8 @@
   },
   "allowScripts": {
     "bufferutil@4.2.0": true,
-    "canvas@3.2.3": true,
-    "utf-8-validate@6.0.6": true
+    "canvas@3.2.5": true,
+    "utf-8-validate@6.1.0": true
   },
   "repository": {
     "type": "git",
