@@ -19,18 +19,18 @@ RUN apt-get install gcc make -y
 
 ARG NGINX_VER
 ARG ZLIB_VER
-RUN (mkdir nginx &&\
-  cd nginx &&\
-  #curl -sS https://nginx.org/keys/mdounin.key | gpg --import &&\
-  curl -sSL https://zlib.net/zlib-$ZLIB_VER.tar.gz | tar -xzf - &&\
-  curl -sSL https://nginx.org/download/nginx-$NGINX_VER.tar.gz | tar -xzf - &&\
-  #gpg --trusted-key 0x520A9993A1C052F8 --verify nginx-$NGINX_VER.tar.gz{.asc,} &&\
-  cd nginx-$NGINX_VER &&\
-  ./configure --without-http_rewrite_module --with-zlib=../zlib-$ZLIB_VER &&\
-  make &&\
-  make install &&\
-  cd ../.. &&\
-  rm -r nginx)
+RUN mkdir nginx
+WORKDIR /home/webmain/nginx
+#RUN curl -sS https://nginx.org/keys/mdounin.key | gpg --import
+RUN curl -sSL https://zlib.net/zlib-$ZLIB_VER.tar.gz | tar -xzf -
+RUN curl -sSL https://nginx.org/download/nginx-$NGINX_VER.tar.gz | tar -xzf -
+#RUN gpg --trusted-key 0x520A9993A1C052F8 --verify nginx-$NGINX_VER.tar.gz{.asc,}
+WORKDIR /home/webmain/nginx/nginx-$NGINX_VER
+RUN ./configure --without-http_rewrite_module --with-zlib=../zlib-$ZLIB_VER
+RUN make
+RUN make install
+WORKDIR /home/webmain
+RUN rm -r nginx
 
 RUN chown webmain:webmain -R /usr/local/nginx
 
