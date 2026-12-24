@@ -40,9 +40,9 @@
         </div>
         
         <div class = 'col-auto mb-2'>
-          <button id = 'get_btn' type = 'button' class = 'btn btn-outline-primary' onclick = 'GetValue(1);'>Get</button>
-          <button id = 'set_btn' type = 'button' class = 'btn btn-outline-primary' onclick = 'SetValue(1);'>Set</button>
-          <button id = 'delete_btn' type = 'button' class = 'btn btn-outline-primary' onclick = 'Delete();'>Delete</button>
+          <button id = 'get_btn' type = 'button' class = 'btn btn-outline-primary'>Get</button>
+          <button id = 'set_btn' type = 'button' class = 'btn btn-outline-primary'>Set</button>
+          <button id = 'delete_btn' type = 'button' class = 'btn btn-outline-primary'>Delete</button>
         </div>
         
         <div class = 'col-auto mb-2'>
@@ -53,16 +53,16 @@
       <div class = 'col-auto mb-2'>
         <label class = 'col-form-label' for = 'name_select'>Note Name:</label>
         
-        <select class = 'form-select' id = 'name_select' onchange = 'GetValue();'></select>
+        <select id = 'name_select' class = 'form-select'></select>
         
-        <textarea class = 'form-control' id = 'field_name' placeholder = 'Field name here.' style = 'height: 2rem; resize: both; display: none;' oninput = 'GetValue();'></textarea>
+        <textarea id = 'field_name' class = 'form-control' placeholder = 'Field name here.' style = 'height: 2rem; resize: both; display: none;'></textarea>
       </div>
       
       <div class = 'card'>
         <div class = 'card-body'>
           <h4 class = 'card-title' style = 'margin-top: -7px;'><label id = 'encoding_header' for = 'field_value'>Value</label></h4>
-          <div class = 'alert alert-danger' id = 'field_value_warning' style = 'display: none; position: absolute; top: 0.4rem; right: 1rem; padding: 0.2rem 1rem 0.2rem; width: calc(100% - 8rem);'></div>
-          <textarea class = 'form-control' id = 'field_value' placeholder = 'Regular text here. Or drag and drop a file here.' oninput = 'SetValue();'></textarea>
+          <div id = 'field_value_warning' class = 'alert alert-danger' style = 'display: none; position: absolute; top: 0.4rem; right: 1rem; padding: 0.2rem 1rem 0.2rem; width: calc(100% - 8rem);'></div>
+          <textarea id = 'field_value' class = 'form-control' placeholder = 'Regular text here. Or drag and drop a file here.'></textarea>
         </div>
       </div>
     </div>
@@ -215,6 +215,9 @@
         get_btn.addEventListener('click', () => { GetValue(1); });
         set_btn.addEventListener('click', () => { SetValue(1); });
         delete_btn.addEventListener('click', () => { Delete(); });
+        name_select.addEventListener('change', () => { GetValue(); });
+        field_name.addEventListener('input', () => { GetValue(); });
+        field_value.addEventListener('input', () => { SetValue(); });
       }
       
       init();
