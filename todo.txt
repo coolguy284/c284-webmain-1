@@ -25,7 +25,9 @@ low prio:
   
   https://codeberg.org/robida/human.json
   
-  rework timing to use performance.now() (particularly in time syncer) and apply the 2 cross site isolation headers
+  rework timing to use performance.now() (particularly in time syncer)
+  
+  apply the 2 cross site isolation headers to all html page responses
     cross-origin-opener-policy: same-origin
     cross-origin-embedder-policy: credentialless
   
