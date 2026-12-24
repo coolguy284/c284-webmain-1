@@ -67,7 +67,9 @@
       </div>
     </div>
     
-    <script>
+    <script type = 'module'>
+      const LOCALSTORAGE_KEY = 'note_taker_notes';
+      
       function EscapeHTML(str) {
         return (
           str
@@ -116,27 +118,7 @@
         //return str.replace(/\x00\n/g, '\r').replace(/\x00\x00/g, '\x00');
       }
       
-      function TypeUpdate() {
-        let storageType = GetStorageType();
-        switch (storageType) {
-          case 'cookies': {
-            let cookie = document.cookie ? document.cookie.split('; ') : [];
-            name_select.innerHTML = '<option value = \'s:custom\'>Custom</option><option disabled>───────────────</option>' + cookie.map(x => `<option value = 'k:${encodeURIComponent(x)}'>${EscapeHTML(x)}</option>`);
-            name_select.value = 's:custom';
-            Get();
-            break;
-          }
-          
-          case 'localstorage':
-          case 'sessionstorage':
-            name_select.innerHTML = '<option value = \'s:custom\'>Custom</option><option disabled>───────────────</option>' + Object.keys(storageType == 'localstorage' ? localStorage : sessionStorage).map(x => `<option value = 'k:${encodeURIComponent(x)}'>${EscapeHTML(x)}</option>`);
-            name_select.value = 's:custom';
-            Get();
-            break;
-        }
-      }
-      
-      function GetFieldName() {
+      function GetNoteName() {
         return name_select.value == 's:custom' ? field_name.value : decodeURIComponent(name_select.value.slice(2));
       }
       
@@ -147,9 +129,7 @@
           field_value_warning.innerText = '';
         }
         
-        let storageType = GetStorageType();
-        
-        if (name_select.value == 's:custom' && storageType != 'cookies') {
+        if (name_select.value == 's:custom') {
           field_name.style.display = '';
         } else {
           field_name.style.display = 'none';
@@ -159,32 +139,16 @@
         
         if (!auto_get_set.checked && !mode) return;
         
-        let fieldName = GetFieldName();
-        switch (storageType) {
-          case 'cookies': {
-            let cookie = document.cookie.split('; ');
-            if (cookie.includes(fieldName)) {
-              field_value.value = TextToTextArea(fieldName);
-            } else {
-              if (!field_value.classList.contains('is-invalid')) field_value.classList.add('is-invalid');
-              field_value_warning.innerText = 'Cannot find cookie with value';
-              field_value_warning.style.display = '';
-            }
-            break;
-          }
-          
-          case 'localstorage':
-          case 'sessionstorage': {
-            let value = (storageType == 'localstorage' ? localStorage : sessionStorage).getItem(fieldName);
-            if (value != null) {
-              field_value.value = TextToTextArea(value);
-            } else {
-              if (!field_value.classList.contains('is-invalid')) field_value.classList.add('is-invalid');
-              field_value_warning.innerText = 'Cannot find local/sessionstorage with name';
-              field_value_warning.style.display = '';
-            }
-            break;
-          }
+        const fieldName = GetNoteName();
+        const allNotes = JSON.parse(localStorage.getItem(LOCALSTORAGE_KEY) ?? '{}');
+        const value = fieldName in allNotes ? allNotes[fieldName] : null;
+        
+        if (value != null) {
+          field_value.value = TextToTextArea(value);
+        } else {
+          if (!field_value.classList.contains('is-invalid')) field_value.classList.add('is-invalid');
+          field_value_warning.innerText = 'Cannot find note with name';
+          field_value_warning.style.display = '';
         }
       }
       
@@ -197,17 +161,11 @@
         
         if (!auto_get_set.checked && !mode) return;
         
-        let storageType = GetStorageType(), fieldName = storageType == 'cookies' ? field_value.value.split(';')[0] : GetFieldName();
-        switch (storageType) {
-          case 'cookies':
-            document.cookie = TextAreaToText(field_value.value);
-            break;
-          
-          case 'localstorage':
-          case 'sessionstorage':
-            (storageType == 'localstorage' ? localStorage : sessionStorage).setItem(fieldName, TextAreaToText(field_value.value));
-            break;
-        }
+        const fieldName = GetNoteName();
+        const allNotes = JSON.parse(localStorage.getItem(LOCALSTORAGE_KEY) ?? '{}');
+        allNotes
+        
+        (storageType == 'localstorage' ? localStorage : sessionStorage).setItem(fieldName, TextAreaToText(field_value.value));
         
         TypeUpdate();
         name_select.value = 'k:' + encodeURIComponent(fieldName);
@@ -218,12 +176,12 @@
         let storageType = GetStorageType();
         switch (storageType) {
           case 'cookies':
-            document.cookie = GetFieldName() + '; max-age=0';
+            document.cookie = GetNoteName() + '; max-age=0';
             break;
           
           case 'localstorage':
           case 'sessionstorage':
-            (storageType == 'localstorage' ? localStorage : sessionStorage).removeItem(GetFieldName());
+            (storageType == 'localstorage' ? localStorage : sessionStorage).removeItem(GetNoteName());
             break;
         }
         TypeUpdate();
