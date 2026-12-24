@@ -128,7 +128,8 @@
           '<option disabled>───────────────</option>' +
           allNotes
             .keys()
-            .map(x => `<option value = 'k:${encodeURIComponent(x)}'>${EscapeHTML(x)}</option>`);
+            .map(x => `<option value = 'k:${encodeURIComponent(x)}'>${EscapeHTML(x)}</option>`)
+            .join('');
         
         name_select.value = 's:custom';
         
