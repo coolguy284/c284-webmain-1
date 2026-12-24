@@ -55,8 +55,8 @@
         </div>
         
         <div class = 'col-auto mb-2'>
-          <button type = 'button' class = 'btn btn-outline-primary' onclick = 'Get(1);'>Get</button>
-          <button type = 'button' class = 'btn btn-outline-primary' onclick = 'Set(1);'>Set</button>
+          <button type = 'button' class = 'btn btn-outline-primary' onclick = 'GetValue(1);'>Get</button>
+          <button type = 'button' class = 'btn btn-outline-primary' onclick = 'SetValue(1);'>Set</button>
           <button type = 'button' class = 'btn btn-outline-primary' onclick = 'Delete();'>Delete</button>
         </div>
         
@@ -68,16 +68,16 @@
       <div class = 'col-auto mb-2'>
         <label class = 'col-form-label' for = 'name_select'>Field Name:</label>
         
-        <select class = 'form-select' id = 'name_select' onchange = 'Get();'></select>
+        <select class = 'form-select' id = 'name_select' onchange = 'GetValue();'></select>
         
-        <textarea class = 'form-control' id = 'field_name' placeholder = 'Field name here.' style = 'height: 2rem; resize: both; display: none;' oninput = 'Get();'></textarea>
+        <textarea class = 'form-control' id = 'field_name' placeholder = 'Field name here.' style = 'height: 2rem; resize: both; display: none;' oninput = 'GetValue();'></textarea>
       </div>
       
       <div class = 'card'>
         <div class = 'card-body'>
           <h4 class = 'card-title' style = 'margin-top: -7px;'><label id = 'encoding_header' for = 'field_value'>Value</label></h4>
           <div class = 'alert alert-danger' id = 'field_value_warning' style = 'display: none; position: absolute; top: 0.4rem; right: 1rem; padding: 0.2rem 1rem 0.2rem; width: calc(100% - 8rem);'></div>
-          <textarea class = 'form-control' id = 'field_value' placeholder = 'Regular text here. Or drag and drop a file here.' oninput = 'Set();'></textarea>
+          <textarea class = 'form-control' id = 'field_value' placeholder = 'Regular text here. Or drag and drop a file here.' oninput = 'SetValue();'></textarea>
         </div>
       </div>
     </div>
@@ -139,14 +139,14 @@
             break;
         }
         
-        Get();
+        GetValue();
       }
       
       function GetFieldName() {
         return name_select.value == 's:custom' ? field_name.value : decodeURIComponent(name_select.value.slice(2));
       }
       
-      function Get(mode) {
+      function GetValue(mode) {
         if (field_value.classList.contains('is-invalid')) {
           field_value.classList.remove('is-invalid');
           field_value_warning.style.display = 'none';
@@ -197,7 +197,7 @@
         }
       }
       
-      function Set(mode) {
+      function SetValue(mode) {
         if (field_value.classList.contains('is-invalid')) {
           field_value.classList.remove('is-invalid');
           field_value_warning.style.display = 'none';
@@ -222,7 +222,7 @@
         
         TypeUpdate();
         name_select.value = 'k:' + encodeURIComponent(fieldName);
-        Get(2);
+        GetValue(2);
       }
       
       function Delete() {
