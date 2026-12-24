@@ -23,9 +23,9 @@ RUN mkdir nginx
 WORKDIR /home/webmain/nginx
 #RUN curl -sS https://nginx.org/keys/mdounin.key | gpg --import
 
-COPY --chown=webmain:webmain zlib-$ZLIB_VER.tar.gz zlib-$ZLIB_VER.tar.gz
-RUN tar -xzf zlib-$ZLIB_VER.tar.gz && rm zlib-$ZLIB_VER.tar.gz
-#RUN curl -sSL https://zlib.net/zlib-$ZLIB_VER.tar.gz | tar -xzf -
+#COPY --chown=webmain:webmain zlib-$ZLIB_VER.tar.gz zlib-$ZLIB_VER.tar.gz
+#RUN tar -xzf zlib-$ZLIB_VER.tar.gz && rm zlib-$ZLIB_VER.tar.gz
+RUN curl -sSL https://zlib.net/zlib-$ZLIB_VER.tar.gz | tar -xzf -
 
 RUN curl -sSL https://nginx.org/download/nginx-$NGINX_VER.tar.gz | tar -xzf -
 #RUN gpg --trusted-key 0x520A9993A1C052F8 --verify nginx-$NGINX_VER.tar.gz{.asc,}
