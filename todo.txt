@@ -25,6 +25,8 @@ low prio:
   
   https://codeberg.org/robida/human.json
   
+  remove ip address from c284-wm-1 logs (one hour reset of ip associates, only print ip 1, ip 2)
+  
   rework timing to use performance.now() (particularly in time syncer)
   
   apply the 2 cross site isolation headers to all html page responses
