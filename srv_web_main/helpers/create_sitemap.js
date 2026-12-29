@@ -66,6 +66,7 @@ async function createSitemap(sites, siteModTimesObj) {
     'tools/solid_color.html': 0.5,
     'tools/uri.html': 0.5,
     'tools/uri_comp.html': 0.5,
+    'tools/note_taker.html': 0.5,
     
     'debug/big_scroll_area.html': 0.4,
     'misc/own_eyes.html': 0.4,
