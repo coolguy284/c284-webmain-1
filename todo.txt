@@ -23,6 +23,8 @@ low prio:
     swap LHS & RHS units and values button
     option at bottom to choose between double (~<replace this with the correct number> digits of precision) and Math.JS (which adds box for configurable precision)
   
+  fake tracker link page
+  
   https://codeberg.org/robida/human.json
   
   remove ip address from c284-wm-1 logs (one hour reset of ip associates, only print ip 1, ip 2)
